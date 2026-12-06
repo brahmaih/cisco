@@ -1,0 +1,44 @@
+.dashboard { min-height: 100vh; background: #f4f7fb; }
+.topbar { height: 64px; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #dde5ef; }
+.brand { display: flex; align-items: center; gap: 10px; color: #172033; font-weight: 750; font-size: 18px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 7px; display: grid; place-items: center; background: #1d9a67; }
+.brand-mark span { width: 15px; height: 15px; border: 3px solid #fff; border-top-color: transparent; border-radius: 50%; }
+.live-status { display: flex; align-items: center; gap: 8px; color: #647187; font-size: 13px; font-weight: 700; }
+.live-status > span { width: 8px; height: 8px; border-radius: 50%; background: #1eb56f; box-shadow: 0 0 0 4px #dcf5e8; }
+.content { max-width: 1180px; margin: 0 auto; padding: 38px 24px 56px; }
+.title-row { display: flex; justify-content: space-between; align-items: end; margin-bottom: 24px; }
+.eyebrow { margin: 0 0 6px; color: #748198; font-size: 11px; line-height: 1; font-weight: 800; letter-spacing: 1.4px; }
+h1, h2 { margin: 0; color: #172033; }
+h1 { font-size: 28px; line-height: 1.2; }
+h2 { font-size: 17px; }
+.refresh-button { height: 38px; padding: 0 14px; border: 1px solid #d8e0eb; border-radius: 6px; background: #fff; color: #39465a; font-weight: 700; cursor: pointer; }
+.refresh-button span { color: #1d9a67; margin-right: 6px; font-size: 16px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+.summary-card { min-height: 118px; display: flex; align-items: center; justify-content: space-between; padding: 24px; background: #fff; border: 1px solid #e1e7ef; border-radius: 8px; box-shadow: 0 2px 8px rgba(31, 45, 61, .04); }
+.summary-card p { margin: 0 0 8px; color: #69778b; font-size: 13px; font-weight: 700; }
+.summary-card strong { color: #172033; font-size: 34px; line-height: 1; }
+.card-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 7px; font-size: 18px; }
+.card-icon.total { color: #4d77d3; background: #edf3ff; }
+.card-icon.online { color: #18a766; background: #e9f7ef; }
+.card-icon.offline { color: #dc6b67; background: #fff0ef; }
+.inventory { background: #fff; border: 1px solid #e1e7ef; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(31, 45, 61, .04); }
+.inventory-header { min-height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #e8edf4; }
+.device-count { padding: 5px 9px; border-radius: 999px; color: #5d6b7f; background: #f1f4f8; font-size: 12px; font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { height: 42px; padding: 0 22px; background: #f8fafc; border-bottom: 1px solid #e8edf4; color: #7b8798; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+td { height: 58px; padding: 0 22px; border-bottom: 1px solid #edf1f5; color: #526176; font-size: 13px; }
+tbody tr:last-child td { border-bottom: 0; }
+.device-id { color: #8792a3; font-family: ui-monospace, monospace; }
+.device-name { color: #263449; font-weight: 750; }
+.ip-address { font-family: ui-monospace, monospace; }
+.type-badge { display: inline-block; padding: 5px 8px; border-radius: 5px; color: #56647a; background: #f1f4f8; font-size: 12px; }
+.status-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 999px; text-transform: capitalize; font-size: 12px; font-weight: 750; }
+.status-badge span { width: 7px; height: 7px; border-radius: 50%; }
+.status-badge.online { color: #168954; background: #eaf7ef; }
+.status-badge.online span { background: #20ad68; }
+.status-badge.offline { color: #b75d5a; background: #fdf0ef; }
+.status-badge.offline span { background: #d86d69; }
+.state { padding: 44px 22px; text-align: center; color: #718096; }
+.state.error { color: #b94c49; }
+@media (max-width: 720px) { .topbar { padding: 0 18px; } .content { padding: 28px 16px 40px; } .summary-grid { grid-template-columns: 1fr; } .summary-card { min-height: 96px; } .title-row { align-items: center; } th, td { padding: 0 14px; } }

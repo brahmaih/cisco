@@ -1,0 +1,25 @@
+{% extends 'devices/base.html' %}
+{% block title %}Device inventory{% endblock %}
+{% block breadcrumb %}Device inventory{% endblock %}
+{% block content %}
+<section class="page-heading inventory-heading">
+  <div><p class="eyebrow">ASSET REGISTER <span>·</span> NETWORK DEVICES</p><h1>Device inventory</h1><p class="heading-copy">Search and manage every device across your locations.</p></div>
+  <a class="button button-primary" href="{% url 'admin:devices_device_add' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add device</a>
+</section>
+<section class="content-panel inventory-panel">
+  <form class="filter-bar" method="get" action="{% url 'devices:device_list' %}">
+    <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span class="visually-hidden">Search devices</span><input type="search" name="q" value="{{ search }}" placeholder="Search name, ID, IP or location..."></label>
+    <label class="select-field"><span class="visually-hidden">Device type</span><select name="device_type"><option value="">All types</option>{% for value,label in device_types %}<option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label class="select-field"><span class="visually-hidden">Status</span><select name="status"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="button button-filter" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg> Filter</button>
+    {% if search or selected_type or selected_status %}<a class="clear-link" href="{% url 'devices:device_list' %}">Clear</a>{% endif %}
+  </form>
+  <div class="inventory-summary"><div><h2>All devices <span>{{ result_count }}</span></h2><p>Showing matching network assets</p></div><span class="table-caption">SORTED BY DEVICE ID</span></div>
+  {% if devices %}
+  <div class="table-scroll"><table class="inventory-table"><thead><tr><th>DEVICE</th><th>TYPE</th><th>IP ADDRESS</th><th>LOCATION</th><th>STATUS</th><th>ADDED</th></tr></thead><tbody>
+  {% for device in devices %}<tr><td><span class="device-name">{{ device.device_name }}</span><span class="device-id">{{ device.device_id }}</span></td><td><span class="type-mark type-{{ device.device_type|lower }}">{{ device.device_type|slice:':1' }}</span>{{ device.device_type }}</td><td class="mono">{{ device.ip_address }}</td><td>{{ device.location }}</td><td><span class="status-pill {% if device.status == 'Online' %}pill-online{% else %}pill-offline{% endif %}"><i></i>{{ device.status }}</span></td><td class="date-cell">{{ device.created_at|date:'M j, Y' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state inventory-empty"><span class="empty-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6"/></svg></span><h3>{% if search or selected_type or selected_status %}No matching devices{% else %}Your inventory is empty{% endif %}</h3><p>{% if search or selected_type or selected_status %}Try another search or clear the filters to see all devices.{% else %}Add a device to start building your network inventory.{% endif %}</p>{% if search or selected_type or selected_status %}<a class="button button-outline" href="{% url 'devices:device_list' %}">Clear filters</a>{% else %}<a class="button button-outline" href="{% url 'admin:devices_device_add' %}">Add first device <span aria-hidden="true">→</span></a>{% endif %}</div>{% endif %}
+</section>
+<div class="inventory-footnote"><span><i class="status-dot online"></i> Online</span><span><i class="status-dot offline"></i> Offline</span><span class="footnote-total">{{ result_count }} result{{ result_count|pluralize }}</span></div>
+{% endblock %}

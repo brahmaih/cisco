@@ -1,0 +1,24 @@
+{% extends 'devices/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">NETWORK STATUS <span>·</span> LIVE INVENTORY</p><h1>Overview</h1><p class="heading-copy">A clear view of your network, all in one place.</p></div>
+  <a class="button button-primary" href="{% url 'admin:devices_device_add' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add device</a>
+</section>
+<section class="metrics" aria-label="Device summary">
+  <article class="metric metric-total"><div class="metric-top"><span>Total devices</span><span class="metric-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 7h5M12 17h5"/></svg></span></div><div class="metric-value">{{ total_count }}</div><div class="metric-foot">Registered in inventory</div></article>
+  <article class="metric"><div class="metric-top"><span>Online</span><span class="metric-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span></div><div class="metric-value">{{ online_count }}</div><div class="metric-foot"><i class="status-dot online"></i> Devices responding</div></article>
+  <article class="metric"><div class="metric-top"><span>Offline</span><span class="metric-icon icon-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span></div><div class="metric-value">{{ offline_count }}</div><div class="metric-foot"><i class="status-dot offline"></i> Need attention</div></article>
+  <article class="metric"><div class="metric-top"><span>Locations</span><span class="metric-icon icon-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span></div><div class="metric-value">{{ location_count }}</div><div class="metric-foot">Across the network</div></article>
+</section>
+<section class="content-panel recent-panel">
+  <div class="panel-heading"><div><p class="eyebrow">FLEET SNAPSHOT</p><h2>Recently added devices</h2></div><a class="text-link" href="{% url 'devices:device_list' %}">View inventory <span aria-hidden="true">→</span></a></div>
+  {% if recent_devices %}
+  <div class="table-scroll"><table><thead><tr><th>DEVICE</th><th>TYPE</th><th>IP ADDRESS</th><th>LOCATION</th><th>STATUS</th></tr></thead><tbody>
+    {% for device in recent_devices %}<tr><td><span class="device-name">{{ device.device_name }}</span><span class="device-id">{{ device.device_id }}</span></td><td><span class="type-mark type-{{ device.device_type|lower }}">{{ device.device_type|slice:':1' }}</span>{{ device.device_type }}</td><td class="mono">{{ device.ip_address }}</td><td>{{ device.location }}</td><td><span class="status-pill {% if device.status == 'Online' %}pill-online{% else %}pill-offline{% endif %}"><i></i>{{ device.status }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><span class="empty-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></span><h3>No devices in your inventory</h3><p>Add your first network device to begin monitoring this fleet.</p><a class="button button-outline" href="{% url 'admin:devices_device_add' %}">Add first device <span aria-hidden="true">→</span></a></div>{% endif %}
+</section>
+<section class="flow-note"><span class="flow-symbol">↗</span><p><strong>Every connection starts with visibility.</strong> Keep your device inventory current to spot network changes at a glance.</p><a href="{% url 'devices:device_list' %}">Explore inventory</a></section>
+{% endblock %}
