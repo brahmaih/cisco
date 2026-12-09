@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">E</span><span>Employee</span></div>
+    <nav>
+      <button class="nav-item active" type="button"><span class="nav-icon">▦</span> Directory</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">People operations</p>
+        <h1>Team directory</h1>
+      </div>
+      <button id="addButton" class="primary-button" type="button"><span>+</span> Add employee</button>
+    </header>
+
+    <section class="toolbar">
+      <label class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Search name or role">
+      </label>
+      <div id="employeeCount" class="count">0 employees</div>
+    </section>
+
+    <section class="table-shell">
+      <div class="table-head" role="row">
+        <span>Employee</span>
+        <span>Age</span>
+        <span>Designation</span>
+        <span>Salary</span>
+        <span aria-label="Actions"></span>
+      </div>
+      <div id="employeeRows" class="table-body"></div>
+      <div id="emptyState" class="empty-state" hidden>No employees found.</div>
+    </section>
+  </main>
+
+  <dialog id="employeeDialog">
+    <form id="employeeForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Employee details</p>
+          <h2 id="dialogTitle">Add employee</h2>
+        </div>
+        <button id="closeButton" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <input id="employeeId" type="hidden">
+      <label>Name<input id="nameInput" name="name" required maxlength="100" placeholder="Full name"></label>
+      <div class="field-grid">
+        <label>Age<input id="ageInput" name="age" type="number" required min="18" max="100" placeholder="25"></label>
+        <label>Salary<input id="salaryInput" name="salary" type="number" required min="0" step="1000" placeholder="45000"></label>
+      </div>
+      <label>Designation<input id="designationInput" name="desig" required maxlength="100" placeholder="Developer"></label>
+      <div class="dialog-actions">
+        <button id="cancelButton" class="secondary-button" type="button">Cancel</button>
+        <button id="saveButton" class="primary-button" type="submit">Save employee</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
